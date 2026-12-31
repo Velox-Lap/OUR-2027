@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&family=VT323&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'IBM Plex Sans Thai Looped', sans-serif;
+  --font-pixel: 'VT323', monospace;
+  --color-night: #181221;
+  --color-ink: #2b2140;
+  --color-cream: #fff4e0;
+  --color-pink: #ff6b9d;
+  --color-mint: #7bd8b5;
+  --color-lavender: #c5b4d4;
+  --color-wire: #705b82;
+  --color-pane: #342747;
+  --animate-cursor: cursor 1.15s steps(1) infinite;
+  --animate-confetti: confetti 850ms ease-out both;
+  --motion-fast: 100ms;
+  --motion-base: 200ms;
+  --animate-cat-blink: cat-blink 2.4s steps(1, end) infinite;
+  --animate-pin-shake: pin-shake var(--motion-base) steps(2, end) both;
+  --animate-pixel-wipe: pixel-wipe var(--motion-base) steps(9, end) both;
+
+  @keyframes cat-blink {
+    0%, 66%, 74%, 100% { transform: scaleY(1); }
+    67%, 73% { transform: scaleY(0.23); }
+  }
+  @keyframes pin-shake {
+    0%, 100% { transform: translateX(0); }
+    25%, 75% { transform: translateX(-4px); }
+    50% { transform: translateX(4px); }
+  }
+  @keyframes pixel-wipe {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); visibility: hidden; }
+  }
+  @keyframes cursor {
+    50% { visibility: hidden; }
+  }
+  @keyframes confetti {
+    from { transform: translate(0, 0); }
+    to { transform: translate(var(--dx), var(--dy)) rotate(120deg); opacity: 0; }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-night text-cream;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
